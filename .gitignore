@@ -10,10 +10,6 @@ node_modules/
 target/
 *.bak
 
-escp/__contents/
-escp/package.zip
-escp/package
-
 # Web IDE, App Studio
 .che/
 .gen/

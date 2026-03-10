@@ -28,12 +28,12 @@ if (!isProd) {
     // Temporarily change cwd to Svelte app directory to initialize Vite correctly
     process.chdir(svelteAppDir);
     const vite = await (await import("vite")).createServer({
+      root: svelteAppDir,
       logLevel: "info",
       server: {
         middlewareMode: {
           server: app as any,
         },
-        watch: null,
       },
     });
     process.chdir(projectRoot);

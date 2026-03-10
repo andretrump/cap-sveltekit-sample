@@ -1,199 +1,144 @@
 <script lang="ts">
-  import { navTo, formatCurrency, formatDate, statusColor } from "$lib/utils";
+  import { navTo } from "$lib/utils";
   import "@ui5/webcomponents/dist/Card.js";
   import "@ui5/webcomponents/dist/CardHeader.js";
   import "@ui5/webcomponents/dist/Icon.js";
-  import "@ui5/webcomponents/dist/Tag.js";
-  import "@ui5/webcomponents/dist/List.js";
-  import "@ui5/webcomponents/dist/ListItemStandard.js";
   import "@ui5/webcomponents/dist/Title.js";
   import "@ui5/webcomponents-icons/dist/AllIcons.js";
-  import BarChart from "$lib/charts/BarChart.svelte";
-  import ColumnChart from "$lib/charts/ColumnChart.svelte";
-
-  import type { PageData } from "./$types";
-
-  let { data }: { data: PageData } = $props();
-
-  const statusData = $derived([
-    { label: "Pending", count: data.pendingCount, color: "var(--sapCriticalColor)" },
-    { label: "Approved", count: data.approvedCount, color: "var(--sapPositiveColor)" },
-    { label: "Rejected", count: data.rejectedCount, color: "var(--sapNegativeColor)" },
-    { label: "Draft", count: data.draftCount, color: "var(--sapNeutralColor)" },
-  ]);
 </script>
 
-<div class="dashboard">
-  <!-- KPI Cards -->
-  <div class="kpi-grid">
-    <ui5-card class="kpi-card kpi-information">
-      <ui5-card-header
-        slot="header"
-        title-text="Total Orders"
-        subtitle-text={String(data.totalCount)}
-        interactive
-        role="button"
-        tabindex="0"
-        onclick={() => navTo("/orders")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/orders")}
-      >
-        <ui5-icon name="cart" slot="avatar" class="icon-information"></ui5-icon>
-      </ui5-card-header>
-    </ui5-card>
-
-    <ui5-card class="kpi-card kpi-critical">
-      <ui5-card-header
-        slot="header"
-        title-text="Pending Approval"
-        subtitle-text={String(data.pendingCount)}
-        status={data.pendingCount > 0 ? `${data.pendingCount} awaiting` : "None"}
-        interactive
-        role="button"
-        tabindex="0"
-        onclick={() => navTo("/orders?status=Pending")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/orders?status=Pending")}
-      >
-        <ui5-icon name="pending" slot="avatar" class="icon-critical"></ui5-icon>
-      </ui5-card-header>
-    </ui5-card>
-
-    <ui5-card class="kpi-card kpi-neutral">
-      <ui5-card-header
-        slot="header"
-        title-text="Draft"
-        subtitle-text={String(data.draftCount)}
-        interactive
-        role="button"
-        tabindex="0"
-        onclick={() => navTo("/orders?status=Draft")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/orders?status=Draft")}
-      >
-        <ui5-icon name="edit" slot="avatar" class="icon-neutral"></ui5-icon>
-      </ui5-card-header>
-    </ui5-card>
-
-    <ui5-card class="kpi-card">
-      <ui5-card-header
-        slot="header"
-        title-text="Total Spend"
-        subtitle-text={formatCurrency(data.totalSpend)}
-      >
-        <ui5-icon name="money-bills" slot="avatar"></ui5-icon>
-      </ui5-card-header>
-    </ui5-card>
+<div class="start-page">
+  <div class="hero">
+    <ui5-title level="H2">SAP CAP + SvelteKit Sample Apps</ui5-title>
+    <p class="subtitle">Choose an app to get started</p>
   </div>
 
-  <!-- Charts Row -->
-  <div class="charts-grid">
-    <!-- Status Distribution Chart -->
-    <ui5-card>
-      <ui5-card-header slot="header" title-text="Orders by Status">
-        <ui5-icon name="horizontal-bar-chart" slot="avatar"></ui5-icon>
-      </ui5-card-header>
-      <div class="chart-content">
-        <BarChart data={statusData} />
-      </div>
-    </ui5-card>
-
-    <!-- Monthly Volume Chart -->
-    <ui5-card>
-      <ui5-card-header slot="header" title-text="Monthly Order Volume">
-        <ui5-icon name="vertical-bar-chart" slot="avatar"></ui5-icon>
-      </ui5-card-header>
-      <div class="chart-content">
-        <ColumnChart data={data.monthlySpending} />
-      </div>
-    </ui5-card>
-  </div>
-
-  <!-- Recent Orders -->
-  <ui5-card class="recent-orders-card">
-    <ui5-card-header
-      slot="header"
-      title-text="Recent Purchase Orders"
-      subtitle-text="Last 5 orders"
+  <div class="card-grid">
+    <!-- UI5 Web Components App -->
+    <ui5-card
+      class="nav-card"
       interactive
       role="button"
       tabindex="0"
-      onclick={() => navTo("/orders")}
-      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/orders")}
+      onclick={() => navTo("/tracker")}
+      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker")}
     >
-      <ui5-icon name="list" slot="avatar"></ui5-icon>
-    </ui5-card-header>
+      <ui5-card-header
+        slot="header"
+        title-text="Purchase Order Tracker"
+        subtitle-text="SAP UI5 Web Components"
+      >
+        <ui5-icon name="business-objects-experience" slot="avatar"></ui5-icon>
+      </ui5-card-header>
+      <div class="card-body">
+        <div class="card-description">
+          <p>Purchase order management sample app built with <strong>UI5 Web Components</strong> and Shadow DOM.</p>
+          <ul>
+            <li>Dashboard with KPIs and charts</li>
+            <li>Orders list with filtering</li>
+            <li>Order detail with approve / reject</li>
+          </ul>
+        </div>
+        <div class="card-tag">
+          <ui5-icon name="navigation-right-arrow" class="arrow-icon"></ui5-icon>
+        </div>
+      </div>
+    </ui5-card>
 
-    <ui5-list>
-      {#each data.recentOrders as order}
-        <ui5-li
-          description="{order.supplier} — {formatDate(order.createdAt)}"
-          additional-text={order.status}
-          additional-text-state={statusColor(order.status)}
-          type="Navigation"
-          role="button"
-          tabindex="0"
-          onclick={() => navTo(`/orders/${order.ID}`)}
-          onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo(`/orders/${order.ID}`)}
-        >
-          {order.orderNumber} — {formatCurrency(Number(order.totalAmount))}
-        </ui5-li>
-      {/each}
-    </ui5-list>
-  </ui5-card>
+    <!-- SSR Dashboard -->
+    <ui5-card
+      class="nav-card"
+      interactive
+      role="button"
+      tabindex="0"
+      onclick={() => navTo("/dashboard")}
+      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/dashboard")}
+    >
+      <ui5-card-header
+        slot="header"
+        title-text="Analytics Dashboard"
+        subtitle-text="Server-Side Rendered (Skeleton UI)"
+      >
+        <ui5-icon name="performance" slot="avatar"></ui5-icon>
+      </ui5-card-header>
+      <div class="card-body">
+        <div class="card-description">
+          <p>Lightweight analytics dashboard using <strong>Skeleton UI + Tailwind CSS</strong> — fully pre-rendered on the server.</p>
+          <ul>
+            <li>All HTML visible in page source</li>
+            <li>Works without JavaScript</li>
+            <li>Instant first paint</li>
+          </ul>
+        </div>
+        <div class="card-tag">
+          <ui5-icon name="navigation-right-arrow" class="arrow-icon"></ui5-icon>
+        </div>
+      </div>
+    </ui5-card>
+  </div>
 </div>
 
 <style>
-  .dashboard {
+  .start-page {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 1rem;
-    max-width: 1400px;
+    align-items: center;
+    padding: 2rem 1rem;
+    max-width: 900px;
     margin: 0 auto;
-    box-sizing: border-box;
   }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
+  .hero {
+    text-align: center;
+    margin-bottom: 2rem;
   }
 
-  /* KPI card color accents — top border via shadow part */
-  :global(.kpi-information)::part(root) {
-    border-top: 3px solid var(--sapInformativeColor);
+  .subtitle {
+    margin-top: 0.5rem;
+    color: var(--sapContent_LabelColor, #6a6d70);
+    font-size: 0.95rem;
   }
 
-  :global(.kpi-critical)::part(root) {
-    border-top: 3px solid var(--sapCriticalColor);
-  }
-
-  :global(.kpi-neutral)::part(root) {
-    border-top: 3px solid var(--sapNeutralColor);
-  }
-
-  .icon-information {
-    color: var(--sapInformativeColor);
-  }
-
-  .icon-critical {
-    color: var(--sapCriticalColor);
-  }
-
-  .icon-neutral {
-    color: var(--sapNeutralColor);
-  }
-
-  /* Charts */
-  .charts-grid {
+  .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
+    width: 100%;
   }
 
-  .chart-content {
+  .card-body {
     padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
   }
 
-  .recent-orders-card {
-    margin-top: 0.5rem;
+  .card-description p {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: var(--sapTextColor, #32363a);
+  }
+
+  .card-description ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.8125rem;
+    color: var(--sapContent_LabelColor, #6a6d70);
+    line-height: 1.6;
+  }
+
+  .card-tag {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+  }
+
+  .arrow-icon {
+    color: var(--sapContent_IconColor, #346187);
+  }
+
+  :global(.nav-card) {
+    cursor: pointer;
   }
 </style>

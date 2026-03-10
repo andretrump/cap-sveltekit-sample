@@ -212,6 +212,11 @@
     height: 100%;
   }
 
+  /* Fix padding inside the dynamic page content area */
+  :global(ui5-dynamic-page#order-detail-page::part(content)) {
+    padding: 0;
+  }
+
   .header-attributes {
     display: flex;
     flex-wrap: wrap;

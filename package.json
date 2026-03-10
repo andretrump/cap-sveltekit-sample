@@ -7,12 +7,12 @@
   "dependencies": {
     "@cap-js/sqlite": "^2",
     "@sap/cds": "^9",
+    "@sap/xssec": "^4",
     "@ui5/webcomponents": "^2.17.0",
     "@ui5/webcomponents-base": "^2.17.0",
     "@ui5/webcomponents-fiori": "^2.17.0",
     "@ui5/webcomponents-icons": "^2.17.0",
-    "express": "^4",
-    "@sap/xssec": "^4"
+    "express": "^4"
   },
   "devDependencies": {
     "@cap-js/cds-typer": ">=0.1",
@@ -42,7 +42,7 @@
           "login_required": true,
           "users": {
             "alice": {
-              "password": "alice"
+              "password": "123"
             }
           }
         }
