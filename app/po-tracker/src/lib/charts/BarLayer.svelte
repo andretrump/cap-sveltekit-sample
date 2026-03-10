@@ -38,7 +38,8 @@
     display: flex;
     align-items: center;
     font-size: 0.75rem;
-    color: var(--sapContent_LabelColor, #666);
+    color: var(--sapContent_LabelColor, currentColor);
+    opacity: 0.7;
     white-space: nowrap;
   }
   .bar {
@@ -54,7 +55,7 @@
     align-items: center;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--sapTextColor, #333);
+    color: var(--sapTextColor, currentColor);
     white-space: nowrap;
   }
 </style>

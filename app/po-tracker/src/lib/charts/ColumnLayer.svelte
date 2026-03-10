@@ -37,7 +37,8 @@
     margin-top: 4px;
     text-align: center;
     font-size: 0.7rem;
-    color: var(--sapContent_LabelColor, #666);
+    color: var(--sapContent_LabelColor, currentColor);
+    opacity: 0.7;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

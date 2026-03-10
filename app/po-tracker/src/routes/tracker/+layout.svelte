@@ -5,7 +5,7 @@
   import "@ui5/webcomponents/dist/Button.js";
   import "@ui5/webcomponents-icons/dist/AllIcons.js";
 
-  let { children }: { children: any; } = $props();
+  let { children }: { children: any } = $props();
 
   function navigateBack() {
     if (window.history.length > 1) {
@@ -22,22 +22,23 @@
 
 <div class="app">
   <header>
-    <ui5-shellbar primary-title="Purchase Order Tracker" interactive-logo onlogo-click={() => navTo("/tracker")}>
+    <ui5-shellbar
+      primary-title="Purchase Order Tracker"
+      interactive-logo
+      onlogo-click={() => navTo("/tracker")}
+    >
       <ui5-button
         slot="startButton"
         icon="nav-back"
         role="button"
         tabindex="0"
         onclick={navigateBack}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navigateBack()}
+        onkeydown={(e: KeyboardEvent) =>
+          (e.key === "Enter" || e.key === " ") && navigateBack()}
       ></ui5-button>
 
-      <ui5-avatar
-        slot="profile"
-        initials="SU"
-        size="XS"
-        color-scheme="Accent6"
-      ></ui5-avatar>
+      <ui5-avatar slot="profile" initials="SU" size="XS" color-scheme="Accent6">
+      </ui5-avatar>
     </ui5-shellbar>
   </header>
 
