@@ -24,7 +24,7 @@
   <header>
     <ui5-shellbar
       primary-title="Purchase Order Tracker"
-      onlogo-click={() => navTo("/po-tracker")}
+      onlogo-click={() => navTo("/")}
     >
       <ui5-icon slot="logo" name="shipping-status"></ui5-icon>
       <ui5-button

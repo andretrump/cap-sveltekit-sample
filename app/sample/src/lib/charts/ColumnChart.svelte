@@ -5,7 +5,7 @@
 
   type ColumnItem = { month: string; amount: number };
 
-  let { data }: { data: ColumnItem[] } = $props();
+  let { data, ssr = true }: { data: ColumnItem[]; ssr?: boolean } = $props();
 
   const yDomain = $derived([0, Math.max(...data.map((d) => d.amount), 1)]);
   const xDomain = $derived(data.map((d) => d.month));
@@ -13,7 +13,7 @@
 
 <div class="column-chart" role="img" aria-label="Monthly order volume chart">
   <LayerCake
-    ssr={true}
+    {ssr}
     percentRange={true}
     x="month"
     y="amount"

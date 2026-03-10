@@ -5,7 +5,7 @@
 
   type BarItem = { label: string; count: number; color: string };
 
-  let { data }: { data: BarItem[] } = $props();
+  let { data, ssr = true }: { data: BarItem[]; ssr?: boolean } = $props();
 
   const xDomain = $derived([0, Math.max(...data.map((d) => d.count), 1)]);
   const yDomain = $derived(data.map((d) => d.label));
@@ -13,7 +13,7 @@
 
 <div class="bar-chart-h" role="img" aria-label="Horizontal bar chart">
   <LayerCake
-    ssr={true}
+    {ssr}
     percentRange={true}
     x="count"
     y="label"

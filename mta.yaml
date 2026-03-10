@@ -1,7 +1,6 @@
 _schema-version: 3.3.0
 ID: purchase-order-tracker
 version: 1.0.0
-description: "Sample App: SvelteKit SSR + SAP CAP + UI5 Web Components — Purchase Order Tracker"
 
 parameters:
   enable-parallel-deployments: true

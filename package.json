@@ -1,7 +1,7 @@
 {
   "name": "purchase-order-tracker",
   "version": "1.0.0",
-  "description": "Sample App: SvelteKit SSR + SAP CAP — Purchase Order Tracker",
+  "description": "Sample App: SvelteKit SSR + SAP CAP",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -25,7 +25,7 @@
   "scripts": {
     "start": "cds-serve",
     "dev": "cds serve all --with-mocks --profile development",
-    "build": "mbt build --mtar purchase-order-tracker.mtar",
+    "build": "mbt build --mtar purchase-order-tracker.mtar && npm ci",
     "deploy": "cf deploy mta_archives/purchase-order-tracker.mtar"
   },
   "cds": {

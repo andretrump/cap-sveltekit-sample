@@ -91,7 +91,7 @@
         <ui5-icon name="horizontal-bar-chart" slot="avatar"></ui5-icon>
       </ui5-card-header>
       <div class="chart-content">
-        <BarChart data={statusData} />
+        <BarChart data={statusData} ssr={false} />
       </div>
     </ui5-card>
 
@@ -101,7 +101,7 @@
         <ui5-icon name="vertical-bar-chart" slot="avatar"></ui5-icon>
       </ui5-card-header>
       <div class="chart-content">
-        <ColumnChart data={data.monthlySpending} />
+        <ColumnChart data={data.monthlySpending} ssr={false} />
       </div>
     </ui5-card>
   </div>
@@ -192,6 +192,7 @@
   .chart-content {
     padding: 1rem;
     width: 100%;
+    min-width: 200px;
     box-sizing: border-box;
   }
 
