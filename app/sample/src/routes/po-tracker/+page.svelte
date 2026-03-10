@@ -34,8 +34,8 @@
         interactive
         role="button"
         tabindex="0"
-        onclick={() => navTo("/tracker/orders")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker/orders")}
+        onclick={() => navTo("/po-tracker/orders")}
+        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/po-tracker/orders")}
       >
         <ui5-icon name="cart" slot="avatar" class="icon-information"></ui5-icon>
       </ui5-card-header>
@@ -50,8 +50,8 @@
         interactive
         role="button"
         tabindex="0"
-        onclick={() => navTo("/tracker/orders?status=Pending")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker/orders?status=Pending")}
+        onclick={() => navTo("/po-tracker/orders?status=Pending")}
+        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/po-tracker/orders?status=Pending")}
       >
         <ui5-icon name="pending" slot="avatar" class="icon-critical"></ui5-icon>
       </ui5-card-header>
@@ -65,8 +65,8 @@
         interactive
         role="button"
         tabindex="0"
-        onclick={() => navTo("/tracker/orders?status=Draft")}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker/orders?status=Draft")}
+        onclick={() => navTo("/po-tracker/orders?status=Draft")}
+        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/po-tracker/orders?status=Draft")}
       >
         <ui5-icon name="edit" slot="avatar" class="icon-neutral"></ui5-icon>
       </ui5-card-header>
@@ -115,8 +115,8 @@
       interactive
       role="button"
       tabindex="0"
-      onclick={() => navTo("/tracker/orders")}
-      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker/orders")}
+      onclick={() => navTo("/po-tracker/orders")}
+      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/po-tracker/orders")}
     >
       <ui5-icon name="list" slot="avatar"></ui5-icon>
     </ui5-card-header>
@@ -130,8 +130,8 @@
           type="Navigation"
           role="button"
           tabindex="0"
-          onclick={() => navTo(`/tracker/orders/${order.ID}`)}
-          onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo(`/tracker/orders/${order.ID}`)}
+          onclick={() => navTo(`/po-tracker/orders/${order.ID}`)}
+          onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo(`/po-tracker/orders/${order.ID}`)}
         >
           {order.orderNumber} — {formatCurrency(Number(order.totalAmount))}
         </ui5-li>
@@ -191,6 +191,8 @@
 
   .chart-content {
     padding: 1rem;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .recent-orders-card {

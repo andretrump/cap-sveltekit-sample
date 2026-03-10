@@ -25,9 +25,9 @@
     const status = event.detail.tab.getAttribute("data-status");
     if (!status) return;
     if (status === "All") {
-      navTo("/tracker/orders");
+      navTo("/po-tracker/orders");
     } else {
-      navTo(`/tracker/orders?status=${status}`);
+      navTo(`/po-tracker/orders?status=${status}`);
     }
   }
 </script>
@@ -88,8 +88,8 @@
         interactive
         role="button"
         tabindex="0"
-        onclick={() => navTo(`/tracker/orders/${order.ID}`)}
-        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo(`/tracker/orders/${order.ID}`)}
+        onclick={() => navTo(`/po-tracker/orders/${order.ID}`)}
+        onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo(`/po-tracker/orders/${order.ID}`)}
       >
         <ui5-table-cell><span><strong>{order.orderNumber}</strong></span></ui5-table-cell>
         <ui5-table-cell><span>{order.supplier}</span></ui5-table-cell>

@@ -24,17 +24,16 @@
   <header>
     <ui5-shellbar
       primary-title="Purchase Order Tracker"
-      interactive-logo
-      onlogo-click={() => navTo("/tracker")}
+      onlogo-click={() => navTo("/po-tracker")}
     >
+      <ui5-icon slot="logo" name="shipping-status"></ui5-icon>
       <ui5-button
         slot="startButton"
         icon="nav-back"
         role="button"
         tabindex="0"
         onclick={navigateBack}
-        onkeydown={(e: KeyboardEvent) =>
-          (e.key === "Enter" || e.key === " ") && navigateBack()}
+        onkeydown={(e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && navigateBack()}
       ></ui5-button>
 
       <ui5-avatar slot="profile" initials="SU" size="XS" color-scheme="Accent6">

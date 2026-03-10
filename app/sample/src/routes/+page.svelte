@@ -20,8 +20,8 @@
       interactive
       role="button"
       tabindex="0"
-      onclick={() => navTo("/tracker")}
-      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/tracker")}
+      onclick={() => navTo("/po-tracker")}
+      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/po-tracker")}
     >
       <ui5-card-header
         slot="header"
@@ -51,8 +51,8 @@
       interactive
       role="button"
       tabindex="0"
-      onclick={() => navTo("/dashboard")}
-      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/dashboard")}
+      onclick={() => navTo("/ssr-dashboard")}
+      onkeydown={(e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && navTo("/ssr-dashboard")}
     >
       <ui5-card-header
         slot="header"
