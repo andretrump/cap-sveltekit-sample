@@ -1,0 +1,49 @@
+# CAP event-stream-app
+_out
+*.db
+*.sqlite*
+connection.properties
+default-*.json
+.cdsrc-private.json
+gen/
+node_modules/
+target/
+*.bak
+
+escp/__contents/
+escp/package.zip
+escp/package
+
+# Web IDE, App Studio
+.che/
+.gen/
+.vscode/settings.json
+
+# MTA
+*_mta_build_tmp
+*.mtar
+mta_archives/
+resources/
+**/dist/
+
+# Other
+.DS_Store
+*.orig
+*.log
+
+*.iml
+*.flattened-pom.xml
+Makefile_*.mta
+
+#coverage reports
+coverage/
+junit.xml
+
+# IDEs
+# .vscode
+# .idea
+
+# @cap-js/cds-typer
+@cds-models
+
+**/.svelte-kit/*
