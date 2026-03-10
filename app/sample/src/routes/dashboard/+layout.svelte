@@ -1,6 +1,7 @@
 <script lang="ts">
   import "./dashboard.css";
   import { AppBar } from "@skeletonlabs/skeleton-svelte";
+  import { navTo } from "$lib/utils";
 
   let { children }: { children: any } = $props();
 </script>
@@ -18,7 +19,7 @@
   >
     {#snippet lead()}
       <div class="flex items-center gap-4">
-        <a href="/app/po-tracker/" class="flex items-center gap-1 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors">&larr; Home</a>
+        <button onclick={() => navTo("/")} class="flex items-center gap-1 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors cursor-pointer">&larr; Home</button>
         <span class="text-surface-300 dark:text-surface-600">|</span>
         <span class="text-base font-semibold text-surface-900 dark:text-surface-50">Analytics Dashboard</span>
       </div>

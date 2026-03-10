@@ -12,7 +12,7 @@ build-parameters:
       commands:
         - npm ci
         - npx cds build --production
-        - npm run build --workspace app/po-tracker
+        - npm run build --workspace app/sample
         - cp -r db/data gen/srv/srv/data
 
 modules:

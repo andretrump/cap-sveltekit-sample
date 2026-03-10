@@ -38,7 +38,7 @@
     display: flex;
     align-items: center;
     font-size: 0.75rem;
-    color: var(--sapContent_LabelColor, currentColor);
+    color: inherit;
     opacity: 0.7;
     white-space: nowrap;
   }
@@ -55,7 +55,7 @@
     align-items: center;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--sapTextColor, currentColor);
+    color: inherit;
     white-space: nowrap;
   }
 </style>

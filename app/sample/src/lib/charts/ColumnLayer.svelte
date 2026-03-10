@@ -28,7 +28,7 @@
 <style>
   .column {
     position: absolute;
-    background: var(--sapChart_OrderedColor_1, #5899da);
+    background: #5899da;
     opacity: 0.85;
     border-radius: 4px 4px 0 0;
   }
@@ -37,7 +37,7 @@
     margin-top: 4px;
     text-align: center;
     font-size: 0.7rem;
-    color: var(--sapContent_LabelColor, currentColor);
+    color: inherit;
     opacity: 0.7;
     white-space: nowrap;
     overflow: hidden;

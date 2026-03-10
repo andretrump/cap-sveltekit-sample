@@ -10,7 +10,7 @@ const cdsMiddlewares = cds.middlewares as any;
 if (isProd) {
   cds.on("bootstrap", async (app) => {
     // @ts-expect-error - handler.js is generated during build and only exists in production
-    const { handler: svelteKitHandler } = await import("./ui/po-tracker/handler.js");
+    const { handler: svelteKitHandler } = await import("./ui/sample/handler.js");
     app.use(...cdsMiddlewares.before, (req: any, res: any, next: any) => {
       if (req.path.startsWith("/odata") || req.path.startsWith("/rest")) {
         return next();
@@ -23,7 +23,7 @@ if (isProd) {
 if (!isProd) {
   cds.on("bootstrap", async (app) => {
     const projectRoot = path.join(__dirname, "..");
-    const svelteAppDir = path.join(__dirname, "..", "app", "po-tracker");
+    const svelteAppDir = path.join(__dirname, "..", "app", "sample");
 
     // Temporarily change cwd to Svelte app directory to initialize Vite correctly
     process.chdir(svelteAppDir);
@@ -40,7 +40,7 @@ if (!isProd) {
 
     // Wrap Vite's middleware to change and restore cwd after each request
     // and prepend with CAP before middlewares (for auth/user context in SSR)
-    app.use("/app/po-tracker", ...cdsMiddlewares.before, (req: any, res: any, next: any) => {
+    app.use("/app/sample", ...cdsMiddlewares.before, (req: any, res: any, next: any) => {
       const originalCwd = process.cwd();
       process.chdir(svelteAppDir);
 

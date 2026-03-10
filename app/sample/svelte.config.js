@@ -13,10 +13,10 @@ const config = {
           "#cds-models/*": "../../@cds-models/*",
         },
     paths: {
-      base: isBuild ? "" : "/app/po-tracker",
+      base: isBuild ? "" : "/app/sample",
     },
     adapter: adapter({
-      out: "../../gen/srv/srv/ui/po-tracker",
+      out: "../../gen/srv/srv/ui/sample",
     }),
     csrf: {
        // Just for demo purposes! In production specify the approuter's origin here

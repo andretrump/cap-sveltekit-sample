@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-  <title>Purchase Order Tracker</title>
+  <title>CAP + SvelteKit Sample</title>
 </svelte:head>
 
 {@render children()}
